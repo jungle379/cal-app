@@ -1,11 +1,11 @@
 // -----------------------------
 // 型定義
 // -----------------------------
-export type UserId = "hiro" | "aki" | "akihiro" | "dinner";
+export type UserId = "hiro" | "aki" | "akihiro";
 
 export type Event = {
   id: string;
-  user_id: UserId;
+  user_id: UserId | "dinner";
   title: string;
   memo: string;
   date: string;

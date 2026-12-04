@@ -48,11 +48,9 @@ const eventSchema = z
 
     end_time: z.string().trim(),
 
-    user_id: z.enum(["hiro", "aki", "akihiro", "dinner"]),
+    user_id: z.enum(["hiro", "aki", "akihiro"]),
   })
   .superRefine((data, ctx) => {
-    if (data.user_id === "dinner") return;
-
     if (!/^\d{2}:\d{2}$/.test(data.start_time)) {
       ctx.addIssue({
         code: "custom",
@@ -104,13 +102,6 @@ export default function ClientPage() {
     if (!value) return;
 
     setEventUser(value);
-
-    if (value === "dinner") {
-      setStartTime("18:00");
-      setEndTime("20:00");
-      return;
-    }
-
     setStartTime("09:00");
     setEndTime("18:00");
   };
@@ -140,8 +131,7 @@ export default function ClientPage() {
 
   // 🔴 日付マーク
   const eventDates = useMemo(
-    // dinnerの予定はマークしない
-    () => new Set(allEvents.filter((e) => e.user_id !== "dinner").map((e: Event) => e.date)),
+    () => new Set(allEvents.map((e: Event) => e.date)),
     [allEvents],
   );
 
@@ -162,8 +152,8 @@ export default function ClientPage() {
     const result = eventSchema.safeParse({
       title,
       memo,
-      start_time: eventUser === "dinner" ? "18:00" : startTime,
-      end_time: eventUser === "dinner" ? "20:00" : endTime,
+      start_time: startTime,
+      end_time: endTime,
       user_id: eventUser,
     });
 
@@ -194,8 +184,8 @@ export default function ClientPage() {
       memo,
       date: formattedDate,
       user_id: eventUser,
-      start_time: eventUser === "dinner" ? "18:00" : startTime,
-      end_time: eventUser === "dinner" ? "20:00" : endTime,
+      start_time: startTime,
+      end_time: endTime,
     });
 
     setTitle("");
@@ -212,9 +202,9 @@ export default function ClientPage() {
     setSelectedEvent(e);
     setTitle(e.title);
     setMemo(e.memo);
-    setStartTime(e.user_id === "dinner" ? "18:00" : formattedTime(e.start_time));
-    setEndTime(e.user_id === "dinner" ? "20:00" : formattedTime(e.end_time));
-    setEventUser(e.user_id);
+    setStartTime(formattedTime(e.start_time));
+    setEndTime(formattedTime(e.end_time));
+    setEventUser(e.user_id === "dinner" ? "akihiro" : e.user_id);
     setEditDate(e.date);
     setOpened(true);
   };
@@ -244,8 +234,8 @@ export default function ClientPage() {
       date: editDate,
       memo,
       user_id: eventUser,
-      start_time: eventUser === "dinner" ? "18:00" : formattedTime(startTime),
-      end_time: eventUser === "dinner" ? "20:00" : formattedTime(endTime),
+      start_time: formattedTime(startTime),
+      end_time: formattedTime(endTime),
     });
 
     setOpened(false);
@@ -433,7 +423,6 @@ export default function ClientPage() {
               { value: "aki", label: "あきくま（ピンク）" },
               { value: "hiro", label: "ひろくま（青）" },
               { value: "akihiro", label: "あきくま・ひろくま（オレンジ）" },
-              { value: "dinner", label: "ディナー" },
             ]}
           />
 
@@ -442,14 +431,12 @@ export default function ClientPage() {
               type="time"
               value={startTime}
               error={errors.start_time}
-              disabled={eventUser === "dinner"}
               onChange={(e) => setStartTime(e.currentTarget.value)}
             />
             <TextInput
               type="time"
               value={endTime}
               error={errors.end_time}
-              disabled={eventUser === "dinner"}
               onChange={(e) => setEndTime(e.currentTarget.value)}
             />
           </Group>
@@ -463,29 +450,9 @@ export default function ClientPage() {
         <Stack>
           <Group justify="space-between" align="center">
             <Box fw={700}>{format(date, "yyyy年M月d日(E)", { locale: ja })}</Box>
-            {sortedEvents.filter((e) => e.user_id === "dinner").map((e: Event) => (
-            <Card
-              key={e.id}
-              shadow="xs"
-              p="xs"
-              radius="md"
-              onClick={() => openModal(e)}
-              style={{
-                cursor: "pointer",
-                borderLeft: "4px solid #12b886",
-                backgroundColor: "#f8fff8",
-              }}
-            >
-              <Group justify="space-between" align="center">
-                <Box fw={600} size="sm">{e.title || ""}</Box>
-              </Group>
-            </Card>
-          ))}
           </Group>
 
-          {sortedEvents
-            .filter((e) => e.user_id !== "dinner")
-            .map((e: Event) => (
+          {sortedEvents.map((e: Event) => (
               <Card
                 key={e.id}
                 shadow="xs"
@@ -573,7 +540,6 @@ export default function ClientPage() {
               { value: "aki", label: "あきくま" },
               { value: "hiro", label: "ひろくま" },
               { value: "akihiro", label: "あきくま・ひろくま" },
-              { value: "dinner", label: "ディナー" },
             ]}
           />
 
@@ -582,14 +548,12 @@ export default function ClientPage() {
               type="time"
               error={errors.start_time}
               value={startTime}
-              disabled={eventUser === "dinner"}
               onChange={(e) => setStartTime(e.currentTarget.value)}
             />
             <TextInput
               type="time"
               value={endTime}
               error={errors.end_time}
-              disabled={eventUser === "dinner"}
               onChange={(e) => setEndTime(e.currentTarget.value)}
             />
           </Group>
