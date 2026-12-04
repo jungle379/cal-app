@@ -55,7 +55,7 @@ const eventSchema = z
 
     if (!/^\d{2}:\d{2}$/.test(data.start_time)) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "時間形式が不正です",
         path: ["start_time"],
       });
@@ -63,7 +63,7 @@ const eventSchema = z
 
     if (!/^\d{2}:\d{2}$/.test(data.end_time)) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "時間形式が不正です",
         path: ["end_time"],
       });
@@ -71,7 +71,7 @@ const eventSchema = z
 
     if (data.start_time && data.end_time && data.start_time >= data.end_time) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "終了時間は開始時間より後にしてください",
         path: ["end_time"],
       });
@@ -343,7 +343,7 @@ export default function ClientPage() {
 
   // -----------------------------
 
-  if (isLoading || isFetching) {
+  if (isLoading) {
     return (
       <Center style={{ minHeight: "100vh" }}>
         <Loader />
