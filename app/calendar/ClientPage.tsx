@@ -404,7 +404,7 @@ export default function ClientPage() {
 
       {/* 追加フォーム */}
       <Card shadow="sm" p="md">
-        <Stack>
+        <Stack gap="lg">
           <TextInput
             placeholder="タイトル"
             value={title}
@@ -430,7 +430,7 @@ export default function ClientPage() {
             ]}
           />
 
-          <Group grow>
+          <Group grow gap="lg">
             <TextInput
               type="time"
               value={startTime}
@@ -514,7 +514,7 @@ export default function ClientPage() {
 
       {/* 編集モーダル */}
       <Modal opened={opened} onClose={() => closeModal()} title="予定編集">
-        <Stack>
+        <Stack gap="lg">
           <TextInput
             type="date"
             value={editDate}
@@ -542,7 +542,7 @@ export default function ClientPage() {
             ]}
           />
 
-          <Group grow>
+          <Group grow gap="lg">
             <TextInput
               type="time"
               error={errors.start_time}
@@ -598,7 +598,7 @@ export default function ClientPage() {
         onClose={() => setBulkOpened(false)}
         title="一括削除"
       >
-        <Stack>
+        <Stack gap="lg">
           <SegmentedControl
             value={bulkMode}
             onChange={(v) => setBulkMode(v as "range" | "month")}
