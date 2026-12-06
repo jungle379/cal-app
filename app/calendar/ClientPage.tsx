@@ -357,13 +357,13 @@ export default function ClientPage() {
   //      ビューポート変化の影響を最小化。window.scrollTo呼び出しも削除。
   return (
     <Stack p="md" maw={560} mx="auto" style={{ overflow: "hidden", position: "relative" }}>
-      <Group align="end">
-        <Title order={2}>共有カレンダー</Title>
+      <Group justify="space-between" align="center">
+        <Group align="center" gap="sm">
+          <Title order={2}>共有カレンダー</Title>
           <ActionIcon
             variant="light"
             onClick={() => refetch()}
             aria-label="リロード"
-            style={{ marginLeft: 20 }}
             size="lg"
             disabled={isFetching}
             aria-busy={isFetching}
@@ -384,6 +384,10 @@ export default function ClientPage() {
                 <path d="M20.49 15a9 9 0 1 1-2.13-9.36L23 10" />
               </svg>
           </ActionIcon>
+        </Group>
+        <Button color="red" onClick={() => setBulkOpened(true)}>
+          一括削除
+        </Button>
       </Group>
 
       <Toaster position="top-right" />
@@ -507,11 +511,6 @@ export default function ClientPage() {
             ))}
         </Stack>
       )}
-
-      {/* 一括削除ボタン */}
-      <Button color="red" onClick={() => setBulkOpened(true)}>
-        一括削除
-      </Button>
 
       {/* 編集モーダル */}
       <Modal opened={opened} onClose={() => closeModal()} title="予定編集">
